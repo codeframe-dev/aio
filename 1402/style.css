@@ -1,0 +1,243 @@
+/* Averon / Orbit 2035 · self-contained theme */
+:root {
+  --bg: #040914;
+  --panel: #101c30;
+  --sunk: #07101f;
+  --line: #2a405b;
+  --fg: #deebff;
+  --bright: #f6fbff;
+  --dim: #a7bdd9;
+  --ice: #7ef5ff;
+  --purple: var(--ice);
+  --purple-dim: #326486;
+  --ok: #74ffce;
+  --bad: #ff839d;
+  --warn: #ffda90;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { background: var(--bg) }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 15px/1.5 var(--sans);
+  color: var(--fg);
+  background:
+    radial-gradient(ellipse at 74% 0%, #112e56, transparent 54%),
+    linear-gradient(125deg,#090f22,#040914 80%);
+}
+::selection { color: #001425; background: var(--ice) }
+:focus { outline: 3px solid var(--ice); outline-offset: 4px }
+:focus:not(:focus-visible) { outline: none }
+.bar, #brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  padding: 14px 5%;
+  border-bottom: 1px solid #20334c;
+  background: rgba(4,10,22,.8);
+}
+.brand, #brand b {
+  display: flex;
+  align-items: center;
+  font: 700 14px/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.brand:before, #brand b:before {
+  content: "";
+  width: 28px;
+  height: 22px;
+  margin-right: 15px;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg,#77fbff 26%,transparent 26% 37%,#56baff 37% 63%,transparent 63% 74%,#677eff 74%);
+}
+.brand-mark { color: var(--ice); margin-right: 10px }
+.shell {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; min-height: calc(100vh - 70px); padding: 28px 16px;
+  background: radial-gradient(ellipse at 50% 110%, #050d1e 39%, #16427e 46%, #78eaff 46.4%, #135294 47%, transparent 56%);
+}
+.panel {
+  width: 420px; max-width: 100%; padding: 30px;
+  background: linear-gradient(140deg,#152943,#0a1324 80%);
+  border: 1px solid #355374; border-radius: 24px; box-shadow: 0 24px 70px #0006;
+}
+.byline { position: fixed; bottom: 6px; left: 12px; color: var(--dim); font: 12px var(--mono) }
+.lede { margin: 0 0 24px; font-weight: 600; color: var(--bright) }
+.pick { margin: 0 }
+.opt {
+  display: flex; align-items: center; padding: 15px; margin-bottom: 10px;
+  background: var(--sunk); border: 1px solid var(--line); border-radius: 13px;
+  cursor: pointer;
+}
+.opt:hover,.opt:focus-within { border-color: var(--ice) }
+.opt input { width: 19px; height: 19px; margin: 0 13px 0 0; accent-color: var(--ice) }
+.opt input:checked + span { color: var(--ice) }
+.opt-auto { background: transparent; border-color: transparent }
+.opt.key { display: block }
+.opt-label { color: var(--dim) }
+.opt.key input {
+  width: 100%; height: 44px; margin: 8px 0 0; padding: 8px;
+  font: 14px var(--mono); color: var(--bright); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.btn {
+  display: block; width: 100%; padding: 16px;
+  border: 0; border-radius: 14px; color: #041732; cursor: pointer;
+  background: linear-gradient(110deg,#85fff4,#76bfff);
+  font: 750 15px var(--sans); text-transform: uppercase; letter-spacing: .16em;
+}
+.btn:hover,.btn:focus { box-shadow: 0 0 24px #76d5ff44 }
+.count { text-align: center; color: var(--ice); margin: 16px 0 0; min-height: 18px; font: 13px var(--mono) }
+@media(max-width:480px) { .panel { padding: 20px } }
+#spin {
+  position: fixed;
+  top: calc(50% + 20px);
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 4px solid var(--line);
+  border-top-color: var(--ice);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#msg {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: none;
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: var(--fg);
+}
+
+#wrap {
+  padding: 0;
+}
+
+#state,
+#out {
+  display: none;
+}
+
+body.done #spin,
+body.fail #spin {
+  display: none;
+}
+
+body.fail #msg {
+  display: block;
+  color: var(--bad);
+}
+
+body.done #msg {
+  display: block;
+  color: var(--ice);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ?log=1 -- the full step log. */
+body.log {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+body.log #spin,
+body.log #msg {
+  display: none;
+}
+
+body.log #wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 14px 18px 30px;
+}
+
+body.log #state {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bright);
+  letter-spacing: 0.04em;
+}
+
+body.log #out {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sunk);
+  color: var(--fg);
+  font: 13px/1.6 var(--mono);
+  white-space: pre-wrap;
+}
+
+/* The live heap readout sits in the flow under the bar. */
+#ramBox {
+  overflow: hidden;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--sunk);
+  color: var(--ice);
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The retry notice, raised by the bundle when the chain throws or stalls. */
+.notice {
+  margin: 1em 0;
+  padding: 0.8em 1em;
+  border: 2px solid var(--bad);
+  background: #26121a;
+  color: var(--bad);
+  font: 700 18px/1.4 var(--sans);
+  letter-spacing: 0.03em;
+}
+
+/* Status colour utilities used by the bundle inside the log. */
+.ok {
+  color: var(--ice);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+code {
+  color: #afd6ff;
+}
+
+body.done #msg,.ok { color: var(--ok) }
+#msg { padding: 20px; overflow-wrap: anywhere }
+#spin { border-right-color: #638aff; box-shadow: 0 0 24px #558fff30 }
+body.log #out { overflow-wrap: anywhere }
+@media(prefers-reduced-motion:reduce) { #spin { animation: none } }
