@@ -2,10 +2,8 @@
 
 **Discord (help / chat / updates): https://discord.gg/vQj4yzU266**
 
-Fork of [mansoor0x/exlpo](https://github.com/mansoor0x/exlpo).
-All exploit code and the original page are by **mansoor0x** (X: [@ZeroMan_1](https://x.com/ZeroMan_1)).
+Hosted by **PS4AIO**.
 The GoldHEN payload (`goldhen.bin`) is by **SiSTRo** (GoldHEN 2.4b19.2).
-All credit for the 14.05 chain goes to them.
 
 ## Only change in this fork: LOGSOCK blocking connect (speed fix)
 
