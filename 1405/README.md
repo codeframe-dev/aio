@@ -3,7 +3,7 @@
 **Discord (help / chat / updates): https://discord.gg/vQj4yzU266**
 
 Hosted by **PS4AIO**.
-The GoldHEN payload (`goldhen.bin`) is by **SiSTRo** (GoldHEN 2.4b19.2).
+The GoldHEN payload (`goldhen.bin`) is by **SiSTRo** (GoldHEN 2.4b19.3).
 
 ## Only change in this fork: LOGSOCK blocking connect (speed fix)
 
