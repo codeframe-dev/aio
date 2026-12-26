@@ -11,17 +11,36 @@
 <meta name="theme-color" content="#070714">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css">
 <style>
-  html, body { width: 100%; min-height: 100%; }
+  :root {
+    --bg: #040914;
+    --line: #2a405b;
+    --fg: #deebff;
+    --bright: #f6fbff;
+    --dim: #a7bdd9;
+    --ice: #7ef5ff;
+    --ok: #74ffce;
+    --bad: #ff839d;
+    --warn: #ffda90;
+    --sans: "Segoe UI", system-ui, sans-serif;
+    --mono: Consolas, "Liberation Mono", monospace;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; min-height: 100%; background: var(--bg); }
   body {
     margin: 0;
     overflow-x: hidden;
+    color: var(--fg);
+    font: 15px/1.5 var(--sans);
+    background:
+      radial-gradient(ellipse at 74% 0%, #112e56, transparent 54%),
+      linear-gradient(125deg,#090f22,#040914 80%);
   }
   .fx {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
     overflow: hidden;
   }
@@ -39,6 +58,8 @@
   .bolt-halo { fill: none; stroke: #677eff; stroke-width: 18; opacity: .28; }
   .bolt-core { fill: none; stroke: #bfefff; stroke-width: 2; }
   .shell {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     align-items: center;
