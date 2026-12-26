@@ -52,7 +52,6 @@ Grading key:
 | `style.css` | public | Theme. |
 | `README.md`, `SERVER.md` | public | LAN hoster docs. |
 | `serve.bat`, `serve.ps1` | public | Python `http.server` wrapper. |
-| `btc.jpg`, `img.jpg` | public | Donation QR + banner. |
 
 ### 1.2 `dids1402/` — the FW 14.02 chain (the report's subject)
 
@@ -188,14 +187,9 @@ Rationale:
 - S:C — WebProcess → kernel ring-0 → full sandbox escape.
 - C:H / I:H / A:H — full read, full write, kernel panic trivial.
 
-## 7. Timeline + credit
+## 7. Timeline
 
 - Private channel opens → bundle delivered within 1 hour.
 - Public disclosure only after Sony ships a patch, or report is closed
   with "duplicate / already known, port welcome", or 90 days — whichever
   Sony prefers in writing.
-- Credit line (if accepted):
-
-  > Dids — Discord: https://discord.gg/rawmoddersgroup
-
-— Dids (`dids_`), 2026-12-21.

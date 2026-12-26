@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PS4 Exploit Host — Dids (z.z6_)</title>
+<title>PS4 Exploit Host</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,9 +13,7 @@
     <span class="brand-mark">[ps4]</span>
     <span class="brand-name">Exploit Host</span>
   </div>
-  <nav class="bar-right">
-    <a href="https://discord.gg/rawmoddersgroup" class="pill" target="_blank" rel="noopener">RMG Discord</a>
-  </nav>
+  <nav class="bar-right"></nav>
 </header>
 
 <main>
@@ -23,7 +21,7 @@
 <section id="menu">
   <div class="section-head">
     <h2>Select firmware</h2>
-    <p id="msgs" aria-live="polite" class="status">Pick your console firmware to load its host.</p>
+    <p id="msgs" aria-live="polite" class="status">Pick your console firmware below.</p>
   </div>
 
   <div class="grid">
@@ -101,11 +99,11 @@
     </a>
 
     <a class="tile" href="dids1405/index.html"
-       onmouseover="setMsg('PS4 14.05 FW GoldHEN host — ported by Dids, afterglow kexec + 14.05 goldhen')"
+       onmouseover="setMsg('PS4 14.05 FW GoldHEN host — afterglow kexec + 14.05 goldhen')"
        onmouseout="resetMsg()">
       <span class="tile-tag">14.05</span>
       <span class="tile-name">14.05 GoldHEN</span>
-      <span class="tile-sub">Host · ported by Dids</span>
+      <span class="tile-sub">Host · GoldHEN</span>
     </a>
 
   </div>
@@ -116,67 +114,15 @@
     <a class="util util-restore" href="restore/index.html"
        onmouseover="setMsg('Restore the host to User’s Guide without using DNS')"
        onmouseout="resetMsg()">Restore Host</a>
-
-    <a class="util util-discord" href="https://discord.gg/rawmoddersgroup"
-       target="_blank" rel="noopener"
-       onmouseover="setMsg('Join RMG (Raw Modders Group) on Discord — community, support, mods.')"
-       onmouseout="resetMsg()">Join RMG Discord</a>
-
-    <button type="button" class="util util-donate"
-       onmouseover="setMsg('If you like my work you can support me with a crypto donation.')"
-       onmouseout="resetMsg()"
-       onclick="showDonate()">Donate · Crypto only</button>
-  </div>
-
-  <footer class="credit">
-    <div>Developed by <span class="credit-name">Dids</span></div>
-    <div class="credit-link-row">
-      RMG Discord:
-      <a href="https://discord.gg/rawmoddersgroup" class="credit-link" target="_blank" rel="noopener">https://discord.gg/rawmoddersgroup</a>
-    </div>
-  </footer>
-</section>
-
-<section id="crypto" hidden>
-  <div class="section-head">
-    <h2>Donate — BTC</h2>
-    <p class="status">Scan or copy the address below.</p>
-  </div>
-  <div class="donate-box">
-    <img src="btc.jpg" alt="BTC QR code" width="180" height="180">
-    <code class="addr" id="btcaddr">3ASQBax9BwD4jDp2HpgeZEHg53PMvEMDXd</code>
-    <div class="donate-actions">
-      <button type="button" class="util util-restore" onclick="copyAddr()">Copy address</button>
-      <button type="button" class="util" onclick="showMenu()">Back</button>
-    </div>
   </div>
 </section>
 
 </main>
 
 <script>
-  var defaultMsg = 'Pick your console firmware to load its host.';
+  var defaultMsg = 'Pick your console firmware below.';
   function setMsg(t){ document.getElementById('msgs').textContent = t; }
   function resetMsg(){ document.getElementById('msgs').textContent = defaultMsg; }
-  function showDonate(){
-    document.getElementById('menu').hidden = true;
-    document.getElementById('crypto').hidden = false;
-  }
-  function showMenu(){
-    document.getElementById('crypto').hidden = true;
-    document.getElementById('menu').hidden = false;
-  }
-  function copyAddr(){
-    var a = document.getElementById('btcaddr').textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(a);
-    } else {
-      var t = document.createElement('textarea'); t.value = a;
-      document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); } catch(e){}
-      document.body.removeChild(t);
-    }
-  }
 </script>
 </body>
 </html>

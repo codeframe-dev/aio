@@ -1,7 +1,6 @@
 # Reply to h1_analyst_everton — report #4194090 (PS4 14.02)
 
 **Status:** draft, ready to paste into HackerOne once reviewed.
-**Author:** Dids (`dids_`)
 **Date:** 2026-12-21
 
 ---
@@ -90,14 +89,4 @@ network is needed once the payload is on the console's LAN.
 - No public writeup of the 14.02 port until Sony ships a patch or
   closes the report with "won't fix / already-known, port welcome".
 
-## Credit
-
-If anything in this is accepted, credit line as:
-
-> Dids — Discord: https://discord.gg/rawmoddersgroup
-
-No employer, no legal name, no other contact.
-
 Thanks for the patience.
-
-— Dids (`dids_`)

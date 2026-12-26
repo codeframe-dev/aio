@@ -4,7 +4,7 @@
 **Browser**: Mozilla/5.0 (PlayStation; PlayStation 4/14.05) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 **Date**: 2026-12-17
 **Console IP under test**: 192.168.1.90
-**Harness**: `rootdids.github.io/dids1405/probe/` (Dids 14.05 Webkit Probe v3c–v3e)
+**Harness**: `rootdids.github.io/dids1405/probe/` (14.05 WebKit Probe v3c–v3e)
 
 ## Summary
 
@@ -64,4 +64,3 @@ Bluetooth L2CAP. Staged in `rootdids.github.io/dids1405/kex/`.
 
 ---
 
-Built by Dids — https://discord.gg/rawmoddersgroup

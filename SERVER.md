@@ -1,4 +1,4 @@
-# Dids PS4 host — local server
+# PS4 host — local server
 
 Serve this folder over LAN so a PS4 on the same network can reach the exploit
 host by typing a URL into its Web Browser. Pure Python stdlib, no deps.
@@ -16,7 +16,7 @@ host by typing a URL into its Web Browser. Pure Python stdlib, no deps.
 2. **Open Windows Firewall for port 9090** (run once, as Administrator):
 
    ```powershell
-   netsh advfirewall firewall add rule name="Dids PS4 Host 9090" dir=in action=allow protocol=TCP localport=9090
+   netsh advfirewall firewall add rule name="PS4 Host 9090" dir=in action=allow protocol=TCP localport=9090
    ```
 
    Or just let Windows prompt on first run and tick "Private networks".
@@ -66,7 +66,7 @@ Options:
 4. Pick the payload (GoldHEN) and let autostart run, or press `start`.
 5. Watch the log on `jb.html`.
 
-Successful run on 14.05 shows the toast **GoldHEN Port by Dids Loaded**.
+Successful run on 14.05 shows the toast **GoldHEN Port Loaded**.
 
 ---
 

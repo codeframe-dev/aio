@@ -34,4 +34,3 @@ actually demonstrates on FW 14.02.
 - No hardware photos or captures yet; gather those as separate assets
   and reference them from the private writeup when it is delivered.
 
-Built by Dids — https://discord.gg/rawmoddersgroup
